@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulaire – Connect'Tous</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Connect'Tous</h1>
+  <nav>
+    <a href="index.html#mission">Mission</a>
+    <a href="index.html#actions">Actions</a>
+    <a href="index.html#galerie">Galerie</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="benevole">
+  <h2>Rejoignez-nous en tant que bénévole</h2>
+  <p>Merci de votre intérêt pour notre association ! Merci de remplir le formulaire ci-dessous afin de rejoindre nos actions et soutenir l’inclusion numérique.</p>
+  
+  <form id="volunteerForm">
+    <input type="text" id="vname" placeholder="Nom / Prénom" required>
+    <input type="email" id="vemail" placeholder="Email" required>
+    <input type="tel" id="vphone" placeholder="Téléphone" required>
+    <textarea id="vskills" placeholder="Compétences / Intérêts" rows="3"></textarea>
+    <textarea id="vmotivation" placeholder="Pourquoi voulez-vous nous rejoindre ?" rows="3"></textarea>
+    <label>
+      <input type="checkbox" id="vcharte" required> J’accepte la charte de l’association 
+    </label>
+    <button type="submit">Envoyer ma candidature</button>
+  </form>
+  <p id="volunteerMessage"></p>
+</section>
+
+<footer>
+  <p><strong>Connect'Tous</strong> – Association d'inclusion numérique</p>
+  <p>
+     12 rue du Numérique, 75000 Paris<br>
+     contact@connecttous.fr<br>
+     01 23 45 67 89
+  </p>
+  <p>2025 – Tous droits réservés</p>
+</footer>
+
+<script>
+  
+  const volunteerForm = document.getElementById("volunteerForm");
+  const volunteerMessage = document.getElementById("volunteerMessage");
+
+  volunteerForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("vname").value.trim();
+    const email = document.getElementById("vemail").value.trim();
+    const phone = document.getElementById("vphone").value.trim();
+    const charte = document.getElementById("vcharte").checked;
+
+    if(!name || !email || !phone || !charte){
+      volunteerMessage.textContent = "Veuillez remplir tous les champs obligatoires et accepter la charte.";
+      volunteerMessage.style.color = "red";
+      return;
+    }
+
+    volunteerMessage.textContent = `Merci ${name}, votre candidature a été envoyée !`;
+    volunteerMessage.style.color = "green";
+
+    
+    volunteerForm.reset();
+  });
+</script>
+
+</body>
+</html>
